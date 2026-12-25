@@ -1,0 +1,58 @@
+class Solution {
+  public:
+    int longestBitonic(vector<int> &arr) {
+        // code here
+        int n = arr.size();
+        
+        // means creating lis len arr using bs 
+        
+        // then do it from back as  well
+        // then add both at each idx and do -1 and check for macimum
+        
+        if(n < 3) return 0;
+        
+        vector<int> lis(n, 1);
+        vector<int> dummy;
+        
+        for(int i=0;i<n;i++){
+            auto it = lower_bound(dummy.begin(), dummy.end(), arr[i]);
+            int idx = it-dummy.begin();
+            
+            if(it == dummy.end()){
+                dummy.push_back(arr[i]);
+            }
+            else{
+                *it = arr[i];
+            }
+            
+            lis[i] = idx+1;
+        }
+        
+        
+        dummy.clear();
+        vector<int> lds(n, 1);
+        
+        for(int i=n-1;i>=0;i--){
+            auto it = lower_bound(dummy.begin(), dummy.end(), arr[i]);
+            int idx = it-dummy.begin();
+            
+            if(it == dummy.end()){
+                dummy.push_back(arr[i]);
+            }
+            else{
+                *it = arr[i];
+            }
+            
+            lds[i] = idx+1;
+        }
+        
+        int maxi = 0;
+        for(int i=0;i<n;i++){
+            if(lis[i] > 1 && lds[i] > 1){
+                maxi = max(maxi, lis[i]+lds[i]-1);
+            }
+        }
+        
+        return maxi;
+    }
+};
